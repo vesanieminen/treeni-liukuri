@@ -5,7 +5,7 @@ import PlanSheet from 'Frontend/components/PlanSheet';
 import { toCoachText, toCsv } from 'Frontend/lib/export';
 import { useT, type MsgKey } from 'Frontend/lib/i18n';
 import { applyFix, parseText } from 'Frontend/lib/parser';
-import { getState, todaySession, updateToday, useAppState } from 'Frontend/lib/store';
+import { addLoggedSessions, getState, pendingLoggedCount, todaySession, updateToday, useAppState } from 'Frontend/lib/store';
 
 export const config: ViewConfig = { title: 'Treeni Liukuri' };
 
@@ -81,6 +81,11 @@ export default function MuistioView() {
           onChange={(e) => updateToday((x) => ({ ...x, gym: e.target.value }))}
           style={{ width: '100%' }}
         />
+        {pendingLoggedCount() > 0 && (
+          <button className="btn" style={{ marginTop: 8 }} onClick={() => addLoggedSessions()}>
+            {t('log.addLogged')}
+          </button>
+        )}
         <datalist id="gym-suggestions">
           {[...new Set([...s.sessions.map((x) => x.gym).filter(Boolean), 'GoGo Express'])].map((g) => (
             <option key={g} value={g} />

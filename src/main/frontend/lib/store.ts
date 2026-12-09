@@ -8,6 +8,8 @@ import type { Plan } from './plan';
 import { addDays, isoDate } from './rules';
 import { DEMO_NAMES, demoState } from './demo';
 import { getLang, setLang, translate, type Lang } from './i18n';
+import { LOGGED_SESSIONS } from '../data/logged-sessions';
+import { mergeLogged, missingLogged } from './logged';
 
 export type Readiness = 'hyva' | 'vasynyt' | 'skip';
 
@@ -167,3 +169,13 @@ export function changeLanguage(next: Lang) {
 }
 
 export { addDays };
+
+/** Number of built-in logged sessions (real logs) not yet in the app state. */
+export function pendingLoggedCount(): number {
+  return missingLogged(state, LOGGED_SESSIONS).length;
+}
+
+/** Adds the built-in logged sessions (real logs, e.g. 2026-12-09). Never overwrites existing sessions. */
+export function addLoggedSessions() {
+  setState((s) => mergeLogged(s, LOGGED_SESSIONS));
+}
