@@ -72,6 +72,21 @@ export default function MuistioView() {
       <div className="sub">
         {t('log.sub1')} <span className="mono" style={{ color: 'var(--ink)' }}>{t('log.subMono')}</span> {t('log.sub2')}
       </div>
+      <div className="card pad" style={{ marginBottom: 8 }}>
+        <input
+          value={sess.gym ?? ''}
+          list="gym-suggestions"
+          placeholder={`${t('log.gym')}: ${t('log.gymPlaceholder')}`}
+          aria-label={t('log.gym')}
+          onChange={(e) => updateToday((x) => ({ ...x, gym: e.target.value }))}
+          style={{ width: '100%' }}
+        />
+        <datalist id="gym-suggestions">
+          {[...new Set([...s.sessions.map((x) => x.gym).filter(Boolean), 'GoGo Express'])].map((g) => (
+            <option key={g} value={g} />
+          ))}
+        </datalist>
+      </div>
       <div className="card pad">
         {lines.map((line, i) => {
           const p = parsed[i];

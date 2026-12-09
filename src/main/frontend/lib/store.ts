@@ -16,6 +16,8 @@ export interface Session {
   date: string; // YYYY-MM-DD
   title: string;
   abWeek?: string;
+  /** Gym / location of the session, e.g. "GoGo Express" (optional, free text). */
+  gym?: string;
   text: string;
   plan: Plan | null;
   readiness?: Readiness;
