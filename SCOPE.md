@@ -38,6 +38,7 @@ Design: Visionary's mockups in `/workspace/valmennus-app/` (5 screens, 390×844)
 - [x] PWA manifest + service worker (production build)
 - [x] English + Finnish UI (`lib/i18n.ts`): browser locale on first launch, manual choice saved in
       localStorage; locale-aware numbers/dates; localized demo data, coach text and CSV headers
+- [x] Optional gym / location per session (Muistio input, e.g. "GoGo Express"); shown in the coach text and as a trailing CSV column (`gym` / `sali`) only when set
 - [ ] Real-device offline test (install to the home screen on Vesa's phone, airplane mode)
 
 ### Phase 2

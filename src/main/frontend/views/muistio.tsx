@@ -5,7 +5,7 @@ import PlanSheet from 'Frontend/components/PlanSheet';
 import { toCoachText, toCsv } from 'Frontend/lib/export';
 import { useT, type MsgKey } from 'Frontend/lib/i18n';
 import { applyFix, parseText } from 'Frontend/lib/parser';
-import { getState, todaySession, updateToday, useAppState } from 'Frontend/lib/store';
+import { addLoggedSessions, getState, pendingLoggedCount, todaySession, updateToday, useAppState } from 'Frontend/lib/store';
 
 export const config: ViewConfig = { title: 'Treeni Liukuri' };
 
@@ -71,6 +71,26 @@ export default function MuistioView() {
       <h1>{t('log.title')}</h1>
       <div className="sub">
         {t('log.sub1')} <span className="mono" style={{ color: 'var(--ink)' }}>{t('log.subMono')}</span> {t('log.sub2')}
+      </div>
+      <div className="card pad" style={{ marginBottom: 8 }}>
+        <input
+          value={sess.gym ?? ''}
+          list="gym-suggestions"
+          placeholder={`${t('log.gym')}: ${t('log.gymPlaceholder')}`}
+          aria-label={t('log.gym')}
+          onChange={(e) => updateToday((x) => ({ ...x, gym: e.target.value }))}
+          style={{ width: '100%' }}
+        />
+        {pendingLoggedCount() > 0 && (
+          <button className="btn" style={{ marginTop: 8 }} onClick={() => addLoggedSessions()}>
+            {t('log.addLogged')}
+          </button>
+        )}
+        <datalist id="gym-suggestions">
+          {[...new Set([...s.sessions.map((x) => x.gym).filter(Boolean), 'GoGo Express'])].map((g) => (
+            <option key={g} value={g} />
+          ))}
+        </datalist>
       </div>
       <div className="card pad">
         {lines.map((line, i) => {
